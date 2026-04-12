@@ -180,12 +180,12 @@ const Contact = () => {
         <div className="grid lg:grid-cols-2 gap-12">
           {/* Formulario */}
           <div className={`transition-all duration-1000 delay-200 ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-12'}`}>
-            <div className="glass-card p-8">
+            <div className="rounded-[var(--radius)] border border-neutral-200 bg-white p-8 shadow-sm">
               <div className="flex items-center gap-3 mb-6">
-                <div className="w-10 h-10 rounded-lg bg-neon-blue/10 flex items-center justify-center">
-                  <MessageSquare className="w-5 h-5 text-neon-blue" />
+                <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-black/15 bg-white">
+                  <MessageSquare className="h-5 w-5 text-black" strokeWidth={2} />
                 </div>
-                <h3 className="text-xl font-bold text-white">
+                <h3 className="text-xl font-bold text-black">
                   Envíame un mensaje
                 </h3>
               </div>
@@ -193,7 +193,7 @@ const Contact = () => {
               <form onSubmit={handleSubmit} className="space-y-6">
                 {/* Nombre */}
                 <div>
-                  <label htmlFor="nombre" className="block text-sm text-gray-400 mb-2">
+                  <label htmlFor="nombre" className="block text-sm text-gray-600 mb-2">
                     Nombre
                   </label>
                   <input
@@ -210,7 +210,7 @@ const Contact = () => {
 
                 {/* Email */}
                 <div>
-                  <label htmlFor="email" className="block text-sm text-gray-400 mb-2">
+                  <label htmlFor="email" className="block text-sm text-gray-600 mb-2">
                     Email
                   </label>
                   <input
@@ -227,7 +227,7 @@ const Contact = () => {
 
                 {/* Mensaje */}
                 <div>
-                  <label htmlFor="mensaje" className="block text-sm text-gray-400 mb-2">
+                  <label htmlFor="mensaje" className="block text-sm text-gray-600 mb-2">
                     Mensaje
                   </label>
                   <textarea
@@ -250,7 +250,7 @@ const Contact = () => {
                 >
                   {isSubmitting ? (
                     <>
-                      <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                      <div className="w-5 h-5 border-2 border-gray-300 border-t-gray-900 rounded-full animate-spin" />
                       Enviando...
                     </>
                   ) : (
@@ -263,7 +263,7 @@ const Contact = () => {
 
                 {/* Mensaje de éxito */}
                 {submitMessage && (
-                  <div className="p-4 rounded-lg bg-green-500/10 border border-green-500/30 text-green-400 text-center animate-fade-in">
+                  <div className="p-4 rounded-lg bg-green-500/10 border border-green-500/30 text-green-800 text-center animate-fade-in">
                     {submitMessage}
                   </div>
                 )}
@@ -275,7 +275,7 @@ const Contact = () => {
           <div className={`space-y-6 transition-all duration-1000 delay-400 ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-12'}`}>
             {/* Información directa */}
             <div className="glass-card p-6">
-              <h3 className="text-lg font-bold text-white mb-4">
+              <h3 className="text-lg font-bold text-gray-900 mb-4">
                 Información de Contacto
               </h3>
               <div className="space-y-4">
@@ -292,8 +292,8 @@ const Contact = () => {
                         <Icon className={`w-5 h-5 ${colors.text}`} />
                       </div>
                       <div>
-                        <p className="text-xs text-gray-400">{item.label}</p>
-                        <p className="text-white font-medium">{item.value}</p>
+                        <p className="text-xs text-gray-600">{item.label}</p>
+                        <p className="text-gray-900 font-medium">{item.value}</p>
                       </div>
                     </a>
                   );
@@ -303,7 +303,7 @@ const Contact = () => {
 
             {/* Redes sociales */}
             <div className="glass-card p-6">
-              <h3 className="text-lg font-bold text-white mb-4">
+              <h3 className="text-lg font-bold text-gray-900 mb-4">
                 Redes Sociales
               </h3>
               <div className="space-y-4">
@@ -322,8 +322,8 @@ const Contact = () => {
                         <Icon className={`w-5 h-5 ${colors.text}`} />
                       </div>
                       <div>
-                        <p className="text-xs text-gray-400">{item.label}</p>
-                        <p className="text-white font-medium">{item.value}</p>
+                        <p className="text-xs text-gray-600">{item.label}</p>
+                        <p className="text-gray-900 font-medium">{item.value}</p>
                       </div>
                     </a>
                   );
@@ -333,7 +333,7 @@ const Contact = () => {
 
             {/* Mensaje */}
             <div className="glass-card p-6 text-center">
-              <p className="text-gray-300 text-sm">
+              <p className="text-gray-700 text-sm">
                 <span className="text-neon-blue">¡Hablemos!</span> Estoy abierto a oportunidades de aprendizaje, 
                 colaboraciones y proyectos interesantes.
               </p>

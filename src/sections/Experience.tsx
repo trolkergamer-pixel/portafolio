@@ -217,13 +217,13 @@ const Experience = () => {
                         <div className={`w-12 h-12 rounded-xl ${colors.bg} flex items-center justify-center flex-shrink-0 transition-all duration-300 group-hover:scale-110 shadow-lg ${colors.glow}`}>
                           <Icon className={`w-6 h-6 ${colors.text}`} />
                         </div>
-                        <h3 className="text-xl font-bold text-white group-hover:text-gradient-blue transition-colors duration-300">
+                        <h3 className="text-xl font-bold text-gray-900 group-hover:text-gradient-blue transition-colors duration-300">
                           {item.title}
                         </h3>
                       </div>
 
                       {/* Descripción */}
-                      <p className={`text-gray-400 mb-4 ${isEven ? 'md:text-right' : ''}`}>
+                      <p className={`text-gray-600 mb-4 ${isEven ? 'md:text-right' : ''}`}>
                         {item.description}
                       </p>
 
@@ -253,7 +253,7 @@ const Experience = () => {
         {/* Mensaje final */}
         <div className={`mt-16 text-center transition-all duration-1000 delay-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
           <div className="inline-block glass-card px-8 py-6">
-            <p className="text-gray-300 text-lg mb-2">
+            <p className="text-gray-800 text-lg mb-2">
               "El aprendizaje nunca se detiene"
             </p>
             <p className="text-neon-blue text-sm">

@@ -95,19 +95,46 @@ textarea:focus-visible {
   }
 }
 
-/* Grid background effect */
+@keyframes grid-pan {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-55px, 55px, 0);
+  }
+}
+
+/* Grid (misma lógica que index.css — App.css carga después y reafirma reglas) */
 .grid-bg {
   position: fixed;
-  top: 0;
-  left: 0;
+  inset: 0;
   width: 100%;
   height: 100%;
-  background-image: 
-    linear-gradient(hsl(210 100% 55% / 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, hsl(210 100% 55% / 0.03) 1px, transparent 1px);
-  background-size: 50px 50px;
+  overflow: hidden;
   pointer-events: none;
   z-index: 0;
+}
+
+.grid-bg::before {
+  content: '';
+  position: absolute;
+  left: -66px;
+  top: -66px;
+  width: calc(100% + 132px);
+  height: calc(100% + 132px);
+  background-image:
+    linear-gradient(hsl(0 0% 0% / 0.085) 1px, transparent 1px),
+    linear-gradient(90deg, hsl(0 0% 0% / 0.085) 1px, transparent 1px);
+  background-size: 55px 55px;
+  background-repeat: repeat;
+  will-change: transform;
+  animation: grid-pan 8.108s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grid-bg::before {
+    animation: none !important;
+  }
 }
 
 /* Mejoras para el glassmorphism en diferentes navegadores */
@@ -145,7 +172,7 @@ textarea {
 }
 
 ::-webkit-scrollbar-track {
-  background: hsl(220 25% 5%);
+  background: hsl(220 20% 96%);
 }
 
 ::-webkit-scrollbar-thumb {
@@ -160,5 +187,5 @@ textarea {
 /* Estilos para Firefox */
 * {
   scrollbar-width: thin;
-  scrollbar-color: hsl(210 100% 55% / 0.3) hsl(220 25% 5%);
+  scrollbar-color: hsl(210 100% 55% / 0.3) hsl(220 20% 96%);
 }

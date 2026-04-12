@@ -9,25 +9,31 @@
 
 @layer base {
   :root {
-    /* Colores principales - Tema Oscuro */
-    --background: 220 25% 5%;
-    --foreground: 0 0% 98%;
-    --card: 220 20% 8%;
-    --card-foreground: 0 0% 98%;
-    --popover: 220 20% 8%;
-    --popover-foreground: 0 0% 98%;
+    /*
+     * Fondo de la página (beginner cheat sheet):
+     * - --gradient-dark → degradado del <body> y de la clase Tailwind bg-gradient-dark (Hero a pantalla completa).
+     * - --background → tono base HSL (sin "hsl()"); también usado en Tailwind como dark-bg / bg-background.
+     *   Mantén el inicio del degradado alineado con --background para que todo encaje.
+     */
+    /* Colores principales - tema claro (texto oscuro sobre fondo blanco) */
+    --background: 0 0% 100%;
+    --foreground: 220 15% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 220 15% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 15% 10%;
     --primary: 210 100% 50%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 220 15% 15%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 220 15% 15%;
-    --muted-foreground: 220 10% 60%;
+    --secondary: 220 14% 96%;
+    --secondary-foreground: 220 15% 10%;
+    --muted: 220 14% 96%;
+    --muted-foreground: 220 10% 40%;
     --accent: 210 100% 50%;
     --accent-foreground: 0 0% 100%;
     --destructive: 0 84% 60%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 220 15% 20%;
-    --input: 220 15% 15%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
     --ring: 210 100% 50%;
     --radius: 0.75rem;
 
@@ -39,8 +45,8 @@
     --neon-purple: 270 100% 60%;
     
     /* Gradientes */
-    --gradient-dark: linear-gradient(135deg, hsl(220 25% 5%) 0%, hsl(220 30% 8%) 100%);
-    --gradient-card: linear-gradient(145deg, hsl(220 20% 10% / 0.8) 0%, hsl(220 25% 5% / 0.9) 100%);
+    --gradient-dark: linear-gradient(135deg, hsl(0 0% 100%) 0%, hsl(0 0% 59%) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(0 0% 100% / 0.95) 0%, hsl(220 20% 97% / 0.98) 100%);
   }
 }
 
@@ -61,10 +67,9 @@
     overflow-x: hidden;
   }
 
-  /* Selection con color neón */
   ::selection {
-    background: hsl(var(--neon-blue) / 0.3);
-    color: white;
+    background: hsl(var(--neon-blue) / 0.2);
+    color: hsl(220 15% 10%);
   }
 }
 
@@ -73,24 +78,24 @@
    ============================================ */
 @layer components {
   .glass {
-    background: hsl(220 20% 10% / 0.6);
+    background: hsl(0 0% 100% / 0.72);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
-    border: 1px solid hsl(220 15% 25% / 0.3);
+    border: 1px solid hsl(220 13% 85% / 0.8);
   }
 
   .glass-strong {
-    background: hsl(220 20% 8% / 0.85);
+    background: hsl(0 0% 100% / 0.92);
     backdrop-filter: blur(30px);
     -webkit-backdrop-filter: blur(30px);
-    border: 1px solid hsl(220 15% 25% / 0.4);
+    border: 1px solid hsl(220 13% 88% / 0.9);
   }
 
   .glass-card {
-    background: linear-gradient(145deg, hsl(220 20% 12% / 0.7) 0%, hsl(220 25% 6% / 0.8) 100%);
+    background: linear-gradient(145deg, hsl(0 0% 100% / 0.9) 0%, hsl(220 20% 98% / 0.95) 100%);
     backdrop-filter: blur(15px);
     -webkit-backdrop-filter: blur(15px);
-    border: 1px solid hsl(220 15% 25% / 0.25);
+    border: 1px solid hsl(220 13% 90% / 0.9);
     border-radius: var(--radius);
   }
 }
@@ -226,17 +231,17 @@
 @layer components {
   .skill-card {
     @apply relative p-6 rounded-xl transition-all duration-500;
-    background: linear-gradient(145deg, hsl(220 20% 10% / 0.8) 0%, hsl(220 25% 5% / 0.9) 100%);
-    border: 1px solid hsl(220 15% 20% / 0.4);
+    background: linear-gradient(145deg, hsl(0 0% 100% / 0.95) 0%, hsl(220 20% 97% / 0.98) 100%);
+    border: 1px solid hsl(220 13% 88% / 0.9);
     backdrop-filter: blur(10px);
   }
 
   .skill-card:hover {
     transform: translateY(-8px) scale(1.02);
-    border-color: hsl(var(--neon-blue) / 0.4);
-    box-shadow: 
-      0 20px 40px hsl(0 0% 0% / 0.3),
-      0 0 30px hsl(var(--neon-blue) / 0.2);
+    border-color: hsl(var(--neon-blue) / 0.35);
+    box-shadow:
+      0 20px 40px hsl(0 0% 0% / 0.08),
+      0 0 30px hsl(var(--neon-blue) / 0.12);
   }
 
   .skill-card::before {
@@ -428,19 +433,47 @@
   }
 }
 
-/* Grid Background Effect */
+/* Cuadrícula: deriva infinita abajo-izquierda (55px = periodo del patrón → bucle sin salto) */
+@keyframes grid-pan {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-55px, 55px, 0);
+  }
+}
+
+/* Grid: el patrón vive en ::before y se mueve con transform (más fiable que background-position) */
 .grid-bg {
   position: fixed;
-  top: 0;
-  left: 0;
+  inset: 0;
   width: 100%;
   height: 100%;
-  background-image: 
-    linear-gradient(hsl(var(--neon-blue) / 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, hsl(var(--neon-blue) / 0.03) 1px, transparent 1px);
-  background-size: 50px 50px;
+  overflow: hidden;
   pointer-events: none;
   z-index: 0;
+}
+
+.grid-bg::before {
+  content: '';
+  position: absolute;
+  left: -66px;
+  top: -66px;
+  width: calc(100% + 132px);
+  height: calc(100% + 132px);
+  background-image:
+    linear-gradient(hsl(0 0% 0% / 0.085) 1px, transparent 1px),
+    linear-gradient(90deg, hsl(0 0% 0% / 0.085) 1px, transparent 1px);
+  background-size: 55px 55px;
+  background-repeat: repeat;
+  will-change: transform;
+  animation: grid-pan 8.108s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grid-bg::before {
+    animation: none !important;
+  }
 }
 
 /* ============================================
@@ -452,19 +485,19 @@
 }
 
 .navbar.scrolled {
-  background: hsl(220 25% 5% / 0.9);
+  background: hsl(0 0% 100% / 0.9);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  border-bottom: 1px solid hsl(220 15% 20% / 0.3);
+  border-bottom: 1px solid hsl(220 13% 90% / 0.9);
 }
 
 /* ============================================
    FORMULARIO DE CONTACTO
    ============================================ */
 .form-input {
-  @apply w-full px-4 py-3 rounded-lg text-white placeholder:text-gray-500 transition-all duration-300;
-  background: hsl(220 20% 10% / 0.6);
-  border: 1px solid hsl(220 15% 20% / 0.5);
+  @apply w-full px-4 py-3 rounded-lg text-gray-900 placeholder:text-gray-500 transition-all duration-300;
+  background: hsl(0 0% 100% / 0.95);
+  border: 1px solid hsl(220 13% 85% / 1);
   backdrop-filter: blur(10px);
 }
 
@@ -485,11 +518,11 @@
 }
 
 .section-title {
-  @apply text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-4;
+  @apply text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-4;
 }
 
 .section-subtitle {
-  @apply text-lg text-gray-400 max-w-2xl;
+  @apply text-lg text-gray-600 max-w-2xl;
 }
 
 /* ============================================
@@ -500,7 +533,7 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: hsl(220 25% 5%);
+  background: hsl(220 20% 96%);
 }
 
 ::-webkit-scrollbar-thumb {

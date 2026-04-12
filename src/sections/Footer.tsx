@@ -65,7 +65,7 @@ const Footer = () => {
       <div className="divider" />
 
       {/* Fondo */}
-      <div className="absolute inset-0 bg-gradient-to-t from-dark-bg to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-t from-gray-100/80 to-transparent" />
 
       <div className="relative z-10">
         {/* Contenido principal */}
@@ -78,15 +78,15 @@ const Footer = () => {
                   <Code2 className="w-5 h-5 text-white" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-bold text-white">
+                  <h3 className="text-lg font-bold text-gray-900">
                     John Emilio
                   </h3>
-                  <p className="text-xs text-gray-400">
+                  <p className="text-xs text-gray-600">
                     Desarrollador Web
                   </p>
                 </div>
               </div>
-              <p className="text-gray-400 text-sm leading-relaxed">
+              <p className="text-gray-600 text-sm leading-relaxed">
                 Estudiante de Informática Aplicada apasionado por el desarrollo web 
                 y las tecnologías digitales. Construyendo el futuro, una línea de código a la vez.
               </p>
@@ -97,7 +97,7 @@ const Footer = () => {
 
             {/* Navegación rápida */}
             <div className="space-y-4">
-              <h4 className="text-white font-semibold">
+              <h4 className="text-gray-900 font-semibold">
                 Navegación
               </h4>
               <ul className="space-y-2">
@@ -105,7 +105,7 @@ const Footer = () => {
                   <li key={index}>
                     <button
                       onClick={() => scrollToSection(link.href)}
-                      className="text-gray-400 text-sm hover:text-neon-blue transition-colors duration-300"
+                      className="text-gray-600 text-sm hover:text-neon-blue transition-colors duration-300"
                     >
                       {link.label}
                     </button>
@@ -116,7 +116,7 @@ const Footer = () => {
 
             {/* Redes sociales */}
             <div className="space-y-4">
-              <h4 className="text-white font-semibold">
+              <h4 className="text-gray-900 font-semibold">
                 Sígueme
               </h4>
               <div className="flex flex-wrap gap-3">
@@ -129,14 +129,14 @@ const Footer = () => {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={social.label}
-                      className={`w-10 h-10 rounded-lg flex items-center justify-center text-gray-400 border border-gray-700/50 transition-all duration-300 ${social.color}`}
+                      className={`w-10 h-10 rounded-lg flex items-center justify-center text-gray-600 border border-gray-300 transition-all duration-300 ${social.color}`}
                     >
                       <Icon className="w-5 h-5" />
                     </a>
                   );
                 })}
               </div>
-              <p className="text-gray-500 text-xs">
+              <p className="text-gray-600 text-xs">
                 Conecta conmigo en mis redes sociales para ver mis proyectos y actualizaciones.
               </p>
             </div>
@@ -144,13 +144,13 @@ const Footer = () => {
         </div>
 
         {/* Copyright */}
-        <div className="border-t border-gray-800/50">
+        <div className="border-t border-gray-200">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
             <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-              <p className="text-gray-500 text-sm text-center md:text-left">
+              <p className="text-gray-600 text-sm text-center md:text-left">
                 &copy; {currentYear} John Emilio Hernandez Menicucci. Todos los derechos reservados.
               </p>
-              <p className="text-gray-500 text-sm flex items-center gap-1">
+              <p className="text-gray-600 text-sm flex items-center gap-1">
                 Hecho con <Heart className="w-4 h-4 text-neon-red fill-neon-red" /> y mucho código
               </p>
             </div>

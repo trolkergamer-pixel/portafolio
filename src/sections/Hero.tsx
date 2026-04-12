@@ -73,11 +73,11 @@ const Hero = () => {
             {/* Badge de ubicación */}
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass mb-6">
               <span className="w-2 h-2 rounded-full bg-neon-green animate-pulse" />
-              <span className="text-sm text-gray-300">República Dominicana</span>
+              <span className="text-sm text-gray-700">República Dominicana</span>
             </div>
 
             {/* Nombre */}
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold text-white mb-4 leading-tight">
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold text-gray-900 mb-4 leading-tight">
               <span className="block">John Emilio</span>
               <span className="block text-gradient">Hernandez Menicucci</span>
             </h1>
@@ -86,17 +86,17 @@ const Hero = () => {
             <h2 className="text-xl sm:text-2xl lg:text-3xl text-neon-blue font-medium mb-6 glow-text-blue">
               Estudiante de Informática Aplicada
             </h2>
-            <p className="text-lg text-gray-400 mb-2">
+            <p className="text-lg text-gray-600 mb-2">
               Futuro Desarrollador Web
             </p>
 
             {/* Universidad */}
-            <p className="text-sm text-gray-500 mb-8">
+            <p className="text-sm text-gray-600 mb-8">
               Universidad Católica Nordestana (UCNE)
             </p>
 
             {/* Introducción corta */}
-            <p className="text-base sm:text-lg text-gray-300 max-w-xl mx-auto lg:mx-0 mb-10 leading-relaxed">
+            <p className="text-base sm:text-lg text-gray-700 max-w-xl mx-auto lg:mx-0 mb-10 leading-relaxed">
               Apasionado por la tecnología y el desarrollo web. 
               Construyendo el futuro digital, una línea de código a la vez.
             </p>
@@ -105,16 +105,16 @@ const Hero = () => {
             <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
               <button
                 onClick={() => scrollToSection('contacto')}
-                className="btn-primary flex items-center justify-center gap-2 group"
+                className="group flex items-center justify-center gap-2 rounded-lg border border-neutral-300 bg-white px-8 py-3 font-semibold text-black shadow-sm transition-all duration-300 hover:border-black/25 hover:bg-neutral-50 hover:shadow-md"
               >
-                <Mail className="w-5 h-5 transition-transform group-hover:scale-110" />
+                <Mail className="h-5 w-5 text-black transition-transform group-hover:scale-110" strokeWidth={2} />
                 Contacto
               </button>
               <button
                 onClick={() => scrollToSection('sobre-mi')}
-                className="btn-secondary flex items-center justify-center gap-2 group"
+                className="group flex items-center justify-center gap-2 rounded-lg border border-neutral-300 bg-white px-8 py-3 font-semibold text-black shadow-sm transition-all duration-300 hover:border-black/25 hover:bg-neutral-50 hover:shadow-md"
               >
-                <User className="w-5 h-5 transition-transform group-hover:scale-110" />
+                <User className="h-5 w-5 text-black transition-transform group-hover:scale-110" strokeWidth={2} />
                 Sobre Mí
               </button>
             </div>
@@ -123,31 +123,36 @@ const Hero = () => {
           {/* Foto de perfil */}
           <div ref={imageRef} className="flex-shrink-0">
             <div className="relative">
-              {/* Anillos de glow */}
-              <div className="absolute -inset-4 bg-gradient-to-r from-neon-blue/30 via-neon-purple/30 to-neon-red/30 rounded-full blur-xl animate-pulse" />
-              <div className="absolute -inset-8 bg-gradient-to-r from-neon-blue/20 via-transparent to-neon-red/20 rounded-full blur-2xl animate-pulse" style={{ animationDelay: '0.5s' }} />
+              {/* Anillos de halo (negro suave, ~misma intensidad que antes) */}
+              <div className="absolute -inset-4 rounded-full bg-black/[0.245] blur-xl animate-pulse" />
+              <div
+                className="absolute -inset-8 rounded-full bg-black/[0.175] blur-2xl animate-pulse"
+                style={{ animationDelay: '0.5s' }}
+              />
               
               {/* Contenedor de imagen */}
-              <div className="relative w-64 h-64 sm:w-80 sm:h-80 lg:w-96 lg:h-96 rounded-full overflow-hidden border-2 border-neon-blue/30 glow-blue">
+              <div
+                className="relative w-64 h-64 sm:w-80 sm:h-80 lg:w-96 lg:h-96 rounded-full overflow-hidden border-2 border-black/[0.28] shadow-[0_0_20px_hsl(0_0%_0%_/_0.28),0_0_40px_hsl(0_0%_0%_/_0.14)]"
+              >
                 <img
                   src="/assets/profile.jpg"
                   alt="John Emilio Hernandez Menicucci"
                   className="w-full h-full object-cover"
                 />
                 {/* Overlay gradiente */}
-                <div className="absolute inset-0 bg-gradient-to-t from-dark-bg/50 via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent" />
               </div>
 
               {/* Elementos decorativos */}
-              <div className="absolute -top-4 -right-4 w-8 h-8 border-t-2 border-r-2 border-neon-blue/50 rounded-tr-lg" />
-              <div className="absolute -bottom-4 -left-4 w-8 h-8 border-b-2 border-l-2 border-neon-red/50 rounded-bl-lg" />
+              <div className="absolute -top-4 -right-4 w-8 h-8 border-t-2 border-r-2 border-black/[0.35] rounded-tr-lg" />
+              <div className="absolute -bottom-4 -left-4 w-8 h-8 border-b-2 border-l-2 border-black/[0.35] rounded-bl-lg" />
             </div>
           </div>
         </div>
 
         {/* Scroll indicator */}
         <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-bounce">
-          <span className="text-xs text-gray-500">Desplaza para explorar</span>
+          <span className="text-xs text-gray-600">Desplaza para explorar</span>
           <ChevronDown className="w-5 h-5 text-neon-blue" />
         </div>
       </div>

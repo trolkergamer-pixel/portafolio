@@ -85,24 +85,23 @@ const About = () => {
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           {/* Descripción profesional */}
           <div className={`space-y-6 transition-all duration-1000 delay-200 ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-12'}`}>
-            <div className="glass-card p-8 relative overflow-hidden group">
-              {/* Efecto de borde brillante */}
-              <div className="absolute inset-0 bg-gradient-to-r from-neon-blue/20 via-transparent to-neon-purple/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+            <div className="group relative overflow-hidden rounded-[var(--radius)] border-2 border-black/45 bg-black/[0.07] p-8 backdrop-blur-xl">
+              <div className="absolute inset-0 bg-gradient-to-r from-black/[0.08] via-transparent to-black/[0.08] opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
               
               <div className="relative z-10">
-                <h3 className="text-2xl font-bold text-white mb-4">
+                <h3 className="mb-4 text-2xl font-bold text-black">
                   Mi Historia
                 </h3>
-                <p className="text-gray-300 leading-relaxed mb-4">
-                  Soy estudiante de <span className="text-neon-blue font-medium">Informática Aplicada</span> con interés en el desarrollo web, 
+                <p className="mb-4 leading-relaxed text-black">
+                  Soy estudiante de <span className="font-semibold text-black">Informática Aplicada</span> con interés en el desarrollo web, 
                   la tecnología y las soluciones digitales. Actualmente estoy aprendiendo 
-                  <span className="text-neon-green font-medium"> HTML</span>, 
-                  <span className="text-neon-green font-medium"> CSS</span>, 
-                  <span className="text-neon-green font-medium"> JavaScript</span>, 
-                  <span className="text-neon-green font-medium"> GitHub</span>, 
+                  <span className="font-semibold text-black"> HTML</span>, 
+                  <span className="font-semibold text-black"> CSS</span>, 
+                  <span className="font-semibold text-black"> JavaScript</span>, 
+                  <span className="font-semibold text-black"> GitHub</span>, 
                   bases de datos y tecnologías cloud.
                 </p>
-                <p className="text-gray-300 leading-relaxed">
+                <p className="leading-relaxed text-black">
                   Me enfoco en mejorar mis habilidades y crecer como desarrollador profesional. 
                   Cada día es una nueva oportunidad para aprender algo nuevo y acercarme a mi meta 
                   de convertirme en un desarrollador web de excelencia.
@@ -124,7 +123,7 @@ const About = () => {
                   <div className="text-2xl sm:text-3xl font-bold text-gradient mb-1">
                     {stat.value}
                   </div>
-                  <div className="text-xs text-gray-400">{stat.label}</div>
+                  <div className="text-xs text-gray-600">{stat.label}</div>
                 </div>
               ))}
             </div>
@@ -156,10 +155,10 @@ const About = () => {
                   <div className={`w-12 h-12 rounded-lg bg-gradient-to-br from-${feature.color}/20 to-transparent flex items-center justify-center mb-4 transition-transform duration-300 group-hover:scale-110`}>
                     <Icon className={`w-6 h-6`} style={{ color: `hsl(var(--neon-${feature.color}))` }} />
                   </div>
-                  <h4 className="text-lg font-semibold text-white mb-2">
+                  <h4 className="text-lg font-semibold text-gray-900 mb-2">
                     {feature.title}
                   </h4>
-                  <p className="text-sm text-gray-400 leading-relaxed">
+                  <p className="text-sm text-gray-600 leading-relaxed">
                     {feature.description}
                   </p>
                 </div>

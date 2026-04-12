@@ -166,22 +166,22 @@ const Skills = () => {
                 </div>
 
                 {/* Nombre de la habilidad */}
-                <h3 className="text-xl font-bold text-white mb-2 group-hover:text-gradient-blue transition-colors duration-300">
+                <h3 className="text-xl font-bold text-gray-900 mb-2 group-hover:text-gradient-blue transition-colors duration-300">
                   {skill.name}
                 </h3>
 
                 {/* Nivel */}
-                <span className={`inline-block px-3 py-1 rounded-full text-xs font-medium mb-3 bg-gradient-to-r ${skill.color} bg-opacity-20 text-white`}>
+                <span className={`inline-block px-3 py-1 rounded-full text-xs font-medium mb-3 bg-gradient-to-r ${skill.color} bg-opacity-20 text-gray-900`}>
                   {skill.level}
                 </span>
 
                 {/* Descripción */}
-                <p className="text-sm text-gray-400 leading-relaxed">
+                <p className="text-sm text-gray-600 leading-relaxed">
                   {skill.description}
                 </p>
 
                 {/* Barra de progreso decorativa */}
-                <div className="mt-4 h-1 bg-gray-700/50 rounded-full overflow-hidden">
+                <div className="mt-4 h-1 bg-gray-200 rounded-full overflow-hidden">
                   <div 
                     className={`h-full bg-gradient-to-r ${skill.color} rounded-full transition-all duration-1000 ease-out group-hover:w-full`}
                     style={{ 
@@ -201,7 +201,7 @@ const Skills = () => {
 
         {/* Mensaje adicional */}
         <div className={`mt-12 text-center transition-all duration-1000 delay-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
-          <p className="text-gray-400 text-sm">
+          <p className="text-gray-600 text-sm">
             <span className="text-neon-blue">*</span> Siempre aprendiendo nuevas tecnologías y mejorando mis habilidades existentes.
           </p>
         </div>

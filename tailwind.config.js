@@ -46,9 +46,9 @@ module.exports = {
           purple: "hsl(270 100% 60%)",
           white: "hsl(0 0% 100%)",
         },
-        // Colores del tema oscuro
+        // Colores del tema oscuro (bg-dark-bg = mismo tono que --background en index.css)
         dark: {
-          bg: "hsl(220 25% 5%)",
+          bg: "hsl(var(--background) / <alpha-value>)",
           card: "hsl(220 20% 8%)",
           border: "hsl(220 15% 20%)",
         },
@@ -141,9 +141,10 @@ module.exports = {
         "gradient-shift": "gradient-shift 8s ease infinite",
         "particle-float": "particle-float 15s infinite",
       },
+      /* Mismas variables que en src/index.css (:root) — si no, el Hero sigue oscuro aunque cambies el body */
       backgroundImage: {
-        'gradient-dark': 'linear-gradient(135deg, hsl(220 25% 5%) 0%, hsl(220 30% 8%) 100%)',
-        'gradient-card': 'linear-gradient(145deg, hsl(220 20% 10% / 0.8) 0%, hsl(220 25% 5% / 0.9) 100%)',
+        'gradient-dark': 'var(--gradient-dark)',
+        'gradient-card': 'var(--gradient-card)',
         'gradient-neon': 'linear-gradient(135deg, hsl(210 100% 55%) 0%, hsl(270 100% 60%) 50%, hsl(0 100% 60%) 100%)',
       },
     },
